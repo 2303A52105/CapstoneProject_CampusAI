@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, root, ''), ...loadEnv(mode, __dirname, '') };
   const backend = env.VITE_BACKEND_URL || 'http://localhost:4000';
   return {
+    base: '/CapstoneProject_CampusAI/',
     plugins: [react()],
     envDir: root,
     server: {
