@@ -1,0 +1,23 @@
+{
+  "name": "@campustwin/simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CampusTwin AI IoT simulator: generates live sensor readings and posts them to the backend ingestion API.",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/simulator/src/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  }
+}

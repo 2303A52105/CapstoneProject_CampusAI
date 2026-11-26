@@ -1,0 +1,37 @@
+
+{
+  "name": "campustwin-ai",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CampusTwin AI - AI-powered digital twin for smart campus energy & resource optimization.",
+  "workspaces": [
+    "backend",
+    "simulator",
+    "frontend"
+  ],
+  "scripts": {
+    "seed": "tsx database/seed/index.ts",
+    "seed:validate-only": "tsx database/seed/validate.ts",
+
+    "dev:backend": "npm run dev -w backend",
+    "dev:simulator": "npm run dev -w simulator",
+    "dev:frontend": "npm run dev -w frontend -- --open",
+    "dev:ml": "ml-service\\.venv\\Scripts\\python.exe ml-service\\run.py",
+
+    "dev": "concurrently -k -n BACKEND,ML,SIMULATOR,FRONTEND -c blue,cyan,magenta,green \"npm:dev:backend\" \"npm:dev:ml\" \"npm:dev:simulator\" \"npm:dev:frontend\"",
+
+    "build": "npm run build -w backend && npm run build -w simulator && npm run build -w frontend",
+    "test": "npm run test -w backend && npm run test -w simulator",
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck -w backend && npm run typecheck -w simulator && npm run typecheck -w frontend"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "concurrently": "^8.2.2",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.4"
+  }
+}

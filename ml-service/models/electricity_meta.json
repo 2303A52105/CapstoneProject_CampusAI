@@ -1,0 +1,81 @@
+{
+  "resource": "electricity",
+  "unit": "kWh",
+  "model_name": "random_forest",
+  "trained_at": "2026-11-15T14:32:06Z",
+  "n_rows": 1064,
+  "n_buildings": 8,
+  "building_codes": [
+    "ADMIN",
+    "AUD",
+    "CAFE",
+    "CSE",
+    "ECE",
+    "HOSTEL",
+    "LIB",
+    "MECH"
+  ],
+  "data_range": [
+    "2026-11-10T01:00:00",
+    "2026-11-15T13:00:00"
+  ],
+  "metrics": {
+    "mae": 0.6130398409834956,
+    "rmse": 2.56259388090127,
+    "r2": 0.874701326770858,
+    "wmape": 0.04869507833741505,
+    "baseline_mae_same_hour_yesterday": 0.6662604166666667,
+    "cv_mean_rmse": 7.515873376798673,
+    "baseline_cv_rmse": 5.30766382467577
+  },
+  "beats_naive_baseline": false,
+  "baseline_note": "On this dataset the naive same-hour-yesterday forecast has a LOWER cross-validated RMSE (5.31) than the selected model (7.52): the simulated data is an almost perfect daily cycle, so yesterday is already a strong predictor. The model mainly adds value for weekday/weekend transitions and multi-day horizons, which this short history cannot validate.",
+  "comparison": {
+    "linear_regression": {
+      "cv_mean_rmse": 8.479718215922247,
+      "cv_mean_mae": 4.254699527018988,
+      "cv_mean_r2": -0.19244979816398722,
+      "holdout_rmse": 5.709435062333549,
+      "holdout_mae": 3.375973016722689,
+      "holdout_r2": 0.3780246426397913
+    },
+    "random_forest": {
+      "cv_mean_rmse": 7.515873376798673,
+      "cv_mean_mae": 3.383469663382586,
+      "cv_mean_r2": -0.17593471154845905,
+      "holdout_rmse": 2.56259388090127,
+      "holdout_mae": 0.6130398409834956,
+      "holdout_r2": 0.874701326770858
+    },
+    "gradient_boosting": {
+      "cv_mean_rmse": 7.648533432649661,
+      "cv_mean_mae": 3.364721203640485,
+      "cv_mean_r2": -0.19496849533195085,
+      "holdout_rmse": 2.5333088437507185,
+      "holdout_mae": 0.6296364998911811,
+      "holdout_r2": 0.8775487617202679
+    },
+    "xgboost": {
+      "cv_mean_rmse": 7.52045377527759,
+      "cv_mean_mae": 3.3140437993155203,
+      "cv_mean_r2": -0.11189162781808253,
+      "holdout_rmse": 2.5903562242308955,
+      "holdout_mae": 0.90134360061039,
+      "holdout_r2": 0.8719717270768668
+    }
+  },
+  "per_building_rmse": {
+    "ADMIN": 0.19699683975705398,
+    "AUD": 6.976018499400553,
+    "CAFE": 0.5036677352201935,
+    "CSE": 0.6751302902964393,
+    "ECE": 0.4472914697683853,
+    "HOSTEL": 0.43340992878998363,
+    "LIB": 1.432298526272707,
+    "MECH": 0.8261854141572462
+  },
+  "target": "value - lag24 (change from the same hour yesterday); prediction = lag24 + model output",
+  "validation": "expanding-window time-series CV, 3 folds x 24 h; hold-out = last 24 h",
+  "data_note": "Models are trained and evaluated on SIMULATED campus data (seed + IoT simulator). Metrics describe fit to that synthetic data and are not real-world validated accuracy.",
+  "train_seconds": 6.2
+}

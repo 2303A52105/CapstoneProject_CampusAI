@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.git
+**/.env
+**/__pycache__
+**/.pytest_cache
+ml-service/models
+ml-service/.venv
+*.log
+.vscode

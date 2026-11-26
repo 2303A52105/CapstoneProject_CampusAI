@@ -1,0 +1,69 @@
+{
+  "resource": "water",
+  "unit": "L",
+  "model_name": "linear_regression",
+  "trained_at": "2026-11-15T14:32:09Z",
+  "n_rows": 266,
+  "n_buildings": 2,
+  "building_codes": [
+    "CAFE",
+    "HOSTEL"
+  ],
+  "data_range": [
+    "2026-11-10T01:00:00",
+    "2026-11-15T13:00:00"
+  ],
+  "metrics": {
+    "mae": 26.058153916252206,
+    "rmse": 47.08795191862406,
+    "r2": 0.995910545086015,
+    "wmape": 0.039784010521146315,
+    "baseline_mae_same_hour_yesterday": 21.98645833333333,
+    "cv_mean_rmse": 136.95832266485087,
+    "baseline_cv_rmse": 163.91332515016268
+  },
+  "beats_naive_baseline": true,
+  "baseline_note": "The model beats the naive same-hour-yesterday forecast in cross-validation (RMSE 136.96 vs 163.91).",
+  "comparison": {
+    "linear_regression": {
+      "cv_mean_rmse": 136.95832266485087,
+      "cv_mean_mae": 70.22864216041751,
+      "cv_mean_r2": 0.9568529209478308,
+      "holdout_rmse": 47.08795191862406,
+      "holdout_mae": 26.058153916252206,
+      "holdout_r2": 0.995910545086015
+    },
+    "random_forest": {
+      "cv_mean_rmse": 159.52509337478378,
+      "cv_mean_mae": 70.2671904681738,
+      "cv_mean_r2": 0.9438889768419898,
+      "holdout_rmse": 51.5611636220101,
+      "holdout_mae": 25.72091082341268,
+      "holdout_r2": 0.9950966686582763
+    },
+    "gradient_boosting": {
+      "cv_mean_rmse": 159.9506443664683,
+      "cv_mean_mae": 72.17816727817821,
+      "cv_mean_r2": 0.943463925359118,
+      "holdout_rmse": 50.885686514345515,
+      "holdout_mae": 26.59436354568135,
+      "holdout_r2": 0.9952242993335328
+    },
+    "xgboost": {
+      "cv_mean_rmse": 167.01331948867667,
+      "cv_mean_mae": 73.5809179264483,
+      "cv_mean_r2": 0.9388810749020302,
+      "holdout_rmse": 54.72220705055626,
+      "holdout_mae": 28.290390613364668,
+      "holdout_r2": 0.994477025578858
+    }
+  },
+  "per_building_rmse": {
+    "CAFE": 33.17857047018985,
+    "HOSTEL": 57.73848710640025
+  },
+  "target": "value - lag24 (change from the same hour yesterday); prediction = lag24 + model output",
+  "validation": "expanding-window time-series CV, 3 folds x 24 h; hold-out = last 24 h",
+  "data_note": "Models are trained and evaluated on SIMULATED campus data (seed + IoT simulator). Metrics describe fit to that synthetic data and are not real-world validated accuracy.",
+  "train_seconds": 2.8
+}

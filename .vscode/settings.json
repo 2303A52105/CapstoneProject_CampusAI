@@ -1,0 +1,5 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/ml-service/.venv/Scripts/python.exe",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "files.exclude": { "**/node_modules": true, "**/__pycache__": true, "**/dist": true }
+}

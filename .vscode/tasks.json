@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "backend", "type": "shell", "command": "npm run dev:backend", "isBackground": true, "problemMatcher": [], "presentation": { "panel": "dedicated", "group": "campustwin" } },
+    { "label": "simulator", "type": "shell", "command": "npm run dev:simulator", "isBackground": true, "problemMatcher": [], "presentation": { "panel": "dedicated", "group": "campustwin" } },
+    { "label": "frontend", "type": "shell", "command": "npm run dev:frontend", "isBackground": true, "problemMatcher": [], "presentation": { "panel": "dedicated", "group": "campustwin" } },
+    {
+      "label": "ml-service", "type": "shell", "isBackground": true, "problemMatcher": [],
+      "command": "${workspaceFolder}/ml-service/.venv/bin/python ml-service/run.py",
+      "windows": { "command": "${workspaceFolder}\\ml-service\\.venv\\Scripts\\python.exe ml-service\\run.py" },
+      "presentation": { "panel": "dedicated", "group": "campustwin" }
+    },
+    { "label": "seed database", "type": "shell", "command": "npm run seed", "problemMatcher": [] },
+    { "label": "run all tests", "type": "shell", "command": "npm test", "problemMatcher": [], "group": "test" },
+    {
+      "label": "Start all (backend + ML + simulator + frontend)",
+      "dependsOn": ["backend", "ml-service", "simulator", "frontend"],
+      "dependsOrder": "parallel", "problemMatcher": []
+    }
+  ]
+}

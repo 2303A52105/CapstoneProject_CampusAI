@@ -1,0 +1,29 @@
+{
+  "trained_at": "2026-11-15T14:32:13Z",
+  "buildings": [
+    "ADMIN",
+    "AUD",
+    "CAFE",
+    "CSE",
+    "ECE",
+    "HOSTEL",
+    "LIB",
+    "MECH"
+  ],
+  "skipped": [],
+  "features": [
+    "power_kw",
+    "hvac_kw",
+    "lighting_kw",
+    "occupancy",
+    "temperature",
+    "hour_sin",
+    "hour_cos",
+    "is_weekend"
+  ],
+  "contamination": 0.03,
+  "rows": 1344,
+  "method": "Isolation Forest per building + robust (median/MAD) hour-of-day profile",
+  "data_note": "Models are trained and evaluated on SIMULATED campus data (seed + IoT simulator). Metrics describe fit to that synthetic data and are not real-world validated accuracy.",
+  "train_seconds": 3.6
+}

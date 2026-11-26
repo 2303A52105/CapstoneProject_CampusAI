@@ -1,0 +1,93 @@
+# CampusTwin AI - full stack.
+#   1) cp .env.example .env   (set JWT_SECRET etc.)
+#   2) docker compose up --build -d
+#   3) docker compose --profile tools run --rm seed      # first run only: creates the campus + 7 days of history
+#   4) open http://localhost:8080
+name: campustwin
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      mongo: { condition: service_healthy }
+    environment:
+      NODE_ENV: production
+      BACKEND_PORT: 4000
+      MONGO_URI: mongodb://mongo:27017/campustwin
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (>= 32 random characters)}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      ML_SERVICE_URL: http://ml-service:8000
+      SIMULATOR_CONTROL_URL: http://simulator:4100
+      SIMULATOR_INGEST_API_KEY: ${SIMULATOR_INGEST_API_KEY:?Set SIMULATOR_INGEST_API_KEY in .env}
+      ELECTRICITY_RATE_INR_PER_KWH: ${ELECTRICITY_RATE_INR_PER_KWH:-8}
+      WATER_RATE_INR_PER_KL: ${WATER_RATE_INR_PER_KL:-25}
+      GRID_CO2_KG_PER_KWH: ${GRID_CO2_KG_PER_KWH:-0.82}
+      CAMPUS_UTC_OFFSET_MINUTES: ${CAMPUS_UTC_OFFSET_MINUTES:-330}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@campustwin.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@123}
+      SEED_DEMO_USERS: ${SEED_DEMO_USERS:-true}
+    ports:
+      - "4000:4000"
+
+  ml-service:
+    build: { context: ., dockerfile: ml-service/Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      mongo: { condition: service_healthy }
+    environment:
+      MONGO_URI: mongodb://mongo:27017/campustwin
+      ML_AUTO_TRAIN: "true"
+      CAMPUS_UTC_OFFSET_MINUTES: ${CAMPUS_UTC_OFFSET_MINUTES:-330}
+      DEMAND_CHARGE_INR_PER_KW_MONTH: ${DEMAND_CHARGE_INR_PER_KW_MONTH:-150}
+    volumes:
+      - ml-models:/app/models
+    ports:
+      - "8000:8000"
+
+  simulator:
+    build: { context: ., dockerfile: simulator/Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      backend: { condition: service_healthy }
+    environment:
+      SIMULATOR_TARGET_API: http://backend:4000/api/sensors/ingest
+      SIMULATOR_INGEST_API_KEY: ${SIMULATOR_INGEST_API_KEY:?Set SIMULATOR_INGEST_API_KEY in .env}
+      SIMULATOR_TICK_INTERVAL_MS: ${SIMULATOR_TICK_INTERVAL_MS:-5000}
+      CAMPUS_UTC_OFFSET_MINUTES: ${CAMPUS_UTC_OFFSET_MINUTES:-330}
+
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      backend: { condition: service_healthy }
+    ports:
+      - "8080:80"
+
+  # One-shot tool: docker compose --profile tools run --rm seed
+  seed:
+    profiles: ["tools"]
+    build: { context: ., dockerfile: backend/Dockerfile }
+    depends_on:
+      mongo: { condition: service_healthy }
+    environment:
+      MONGO_URI: mongodb://mongo:27017/campustwin
+      ELECTRICITY_RATE_INR_PER_KWH: ${ELECTRICITY_RATE_INR_PER_KWH:-8}
+      CAMPUS_UTC_OFFSET_MINUTES: ${CAMPUS_UTC_OFFSET_MINUTES:-330}
+    command: ["npm", "run", "seed"]
+
+volumes:
+  mongo-data:
+  ml-models:
